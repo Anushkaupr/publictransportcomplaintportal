@@ -154,7 +154,7 @@ class _LoginPageState extends State<LoginPage> {
                               Text(
                                 "Empowering safer, smarter public journeys.",
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF7D6B6B),
                                 ),
@@ -211,7 +211,7 @@ class _LoginPageState extends State<LoginPage> {
                             const Text(
                               "Don't have an account? ",
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 15,
                                 color: Colors.black87,
                               ),
                             ),
@@ -229,7 +229,7 @@ class _LoginPageState extends State<LoginPage> {
                               child: const Text(
                                 "Sign Up",
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black,
                                 ),

@@ -1,9 +1,6 @@
 
 
 import 'package:flutter/material.dart';
-import 'package:public_transport_complaint_portal_app/pages/login_page.dart';
-import 'package:public_transport_complaint_portal_app/pages/onboarding_first_page.dart';
-
 
 import 'package:public_transport_complaint_portal_app/pages/splashscreen_page.dart';
 

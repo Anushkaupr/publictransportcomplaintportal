@@ -204,7 +204,7 @@ class _SignupPageState extends State<SignupPage> {
                               Text(
                                 "Join Transit Care",
                                 style: TextStyle(
-                                  fontSize: 28,
+                                  fontSize: 30,
                                   fontWeight: FontWeight.w800,
                                   color: Color(0xFF7D6B6B),
                                 ),
@@ -215,7 +215,7 @@ class _SignupPageState extends State<SignupPage> {
                               Text(
                                 "Report issues, track routes, and improve journeys.",
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF7D6B6B),
                                 ),
@@ -379,7 +379,7 @@ class _SignupPageState extends State<SignupPage> {
                             const Text(
                               "Already have an account? ",
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 15,
                                 color: Colors.black87,
                               ),
                             ),
@@ -397,7 +397,7 @@ class _SignupPageState extends State<SignupPage> {
                               child: const Text(
                                 "Login",
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black,
                                 ),

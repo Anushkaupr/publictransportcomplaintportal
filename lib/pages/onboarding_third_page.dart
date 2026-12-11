@@ -14,7 +14,7 @@ class OnboardingThirdPage extends StatelessWidget {
       body: Container(
         width: double.infinity,
         decoration: const BoxDecoration(
-          // Background ma tin ota halka blue shade use gareko cha.
+          // Background ma tin ota halka blue shade use bhako le 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -28,7 +28,6 @@ class OnboardingThirdPage extends StatelessWidget {
         child: SafeArea(
           child: Stack(
             children: [
-              // Background lai attractive banauna decorative circles rakheko ho.
               Positioned(
                 top: -60,
                 right: -50,
@@ -64,7 +63,6 @@ class OnboardingThirdPage extends StatelessWidget {
                   children: [
                     const Spacer(flex: 2),
 
-                    // App ko original logo circle bhitra dekhaeko ho.
                     Container(
                       width: 155,
                       height: 155,
@@ -117,7 +115,6 @@ class OnboardingThirdPage extends StatelessWidget {
 
                     const Spacer(flex: 2),
 
-                    // Naya user le register garna yo button click garcha.
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
@@ -168,7 +165,6 @@ class OnboardingThirdPage extends StatelessWidget {
 
                     const SizedBox(height: 30),
 
-                    // Pahile account banayeko user le login garna sakcha.
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
