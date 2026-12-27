@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 
-import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart';
+import '../constant/app_colors.dart';
 
 import 'signup_page.dart';
 import 'login_page.dart';
@@ -13,44 +13,39 @@ class OnboardingThirdPage extends StatelessWidget {
     return Scaffold(
       body: Container(
         width: double.infinity,
+
         decoration: const BoxDecoration(
-          // Background ma tin ota halka blue shade use bhako le 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFDDF4FF),
+              AppColors.lightBlue,
               Color(0xFFB8DDF5),
-              Color(0xFFEAF4FF),
+              AppColors.background,
             ],
           ),
         ),
+
         child: SafeArea(
           child: Stack(
             children: [
+              // Top-right circle
               Positioned(
                 top: -60,
                 right: -50,
-                child: Container(
-                  width: 200,
-                  height: 200,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF5B9BE8).withOpacity(0.10),
-                    shape: BoxShape.circle,
-                  ),
+                child: _decorationCircle(
+                  200,
+                  AppColors.primaryBlue.withOpacity(0.10),
                 ),
               ),
 
+              // Bottom-left circle
               Positioned(
                 bottom: 100,
                 left: -70,
-                child: Container(
-                  width: 220,
-                  height: 220,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF19B5A5).withOpacity(0.10),
-                    shape: BoxShape.circle,
-                  ),
+                child: _decorationCircle(
+                  220,
+                  AppColors.teal.withOpacity(0.10),
                 ),
               ),
 
@@ -59,21 +54,25 @@ class OnboardingThirdPage extends StatelessWidget {
                   horizontal: 28,
                   vertical: 20,
                 ),
+
                 child: Column(
                   children: [
                     const Spacer(flex: 2),
 
+                    // App logo
                     Container(
                       width: 155,
                       height: 155,
                       padding: const EdgeInsets.all(15),
+
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withOpacity(0.88),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFF20A99C),
+                          color: AppColors.teal,
                           width: 2.5,
                         ),
+
                         boxShadow: [
                           BoxShadow(
                             color: Colors.blue.withOpacity(0.12),
@@ -82,6 +81,7 @@ class OnboardingThirdPage extends StatelessWidget {
                           ),
                         ],
                       ),
+
                       child: Image.asset(
                         'assets/images/logo.png',
                         fit: BoxFit.contain,
@@ -90,6 +90,7 @@ class OnboardingThirdPage extends StatelessWidget {
 
                     const SizedBox(height: 38),
 
+                    // App heading
                     const Text(
                       'Your Voice for\nBetter Public Transport',
                       textAlign: TextAlign.center,
@@ -97,7 +98,7 @@ class OnboardingThirdPage extends StatelessWidget {
                         fontSize: 30,
                         fontWeight: FontWeight.w900,
                         height: 1.2,
-                        color: Color(0xFF102B50),
+                        color: AppColors.darkNavy,
                       ),
                     ),
 
@@ -109,12 +110,13 @@ class OnboardingThirdPage extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF526A80),
+                        color: AppColors.bodyText,
                       ),
                     ),
 
                     const Spacer(flex: 2),
 
+                    // Register section
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
@@ -122,9 +124,9 @@ class OnboardingThirdPage extends StatelessWidget {
                         child: Text(
                           "Don't have an account?",
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF4036B8),
+                            color: AppColors.darkNavy,
                           ),
                         ),
                       ),
@@ -135,7 +137,13 @@ class OnboardingThirdPage extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       height: 52,
+
                       child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF35B95A),
+                          foregroundColor: Colors.white,
+                        ),
+
                         onPressed: () {
                           Navigator.pushReplacement(
                             context,
@@ -145,26 +153,14 @@ class OnboardingThirdPage extends StatelessWidget {
                             ),
                           );
                         },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF35DD45),
-                          foregroundColor: Colors.black,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: const Text(
-                          'Register',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+
+                        child: const Text('Register'),
                       ),
                     ),
 
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 26),
 
+                    // Login section
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
@@ -172,9 +168,9 @@ class OnboardingThirdPage extends StatelessWidget {
                         child: Text(
                           'Already have an account?',
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF4036B8),
+                            color: AppColors.darkNavy,
                           ),
                         ),
                       ),
@@ -185,6 +181,7 @@ class OnboardingThirdPage extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       height: 52,
+
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pushReplacement(
@@ -195,21 +192,8 @@ class OnboardingThirdPage extends StatelessWidget {
                             ),
                           );
                         },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3981E5),
-                          foregroundColor: Colors.black,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: const Text(
-                          'Login',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+
+                        child: const Text('Login'),
                       ),
                     ),
 
@@ -220,6 +204,17 @@ class OnboardingThirdPage extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _decorationCircle(double size, Color color) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
       ),
     );
   }

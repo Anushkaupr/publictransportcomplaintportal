@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-
 import 'package:public_transport_complaint_portal_app/pages/onboarding_first_page.dart';
 
 class SplashscreenPage extends StatefulWidget {
-  const new({super.key});
+  const SplashscreenPage({super.key});
 
   @override
   State<SplashscreenPage> createState() => _SplashscreenPageState();
@@ -15,6 +14,8 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
     super.initState();
 
     Future.delayed(const Duration(seconds: 6), () {
+      if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -23,6 +24,7 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
       );
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

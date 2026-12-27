@@ -1,10 +1,9 @@
-
 import 'package:flutter/material.dart';
 
-import 'package:public_transport_complaint_portal_app/models/login_model.dart';
-import 'package:public_transport_complaint_portal_app/pages/signup_page.dart';
-import 'package:public_transport_complaint_portal_app/pages/dashboard_page.dart';
-import 'package:public_transport_complaint_portal_app/widgets/my_textformfield_widget.dart';
+import '../models/login_model.dart';
+import '../widgets/my_textformfield_widget.dart';
+import 'bottom_page/dashboard_page.dart';
+import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -14,18 +13,30 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController emailController =
-      TextEditingController();
-
-  final TextEditingController passwordController =
-      TextEditingController();
-
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
   final _globalKey = GlobalKey<FormState>();
 
-  final gap = const SizedBox(height: 18);
+  void _showSuccessSnackBar(String message) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: const Color(0xFF2E7D32),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(milliseconds: 1100),
+      ),
+    );
+  }
 
-  void handleLogin() {
-    // Sabai field bhariyeko cha ki chaina bhanera check garcha.
+  Future<void> handleLogin() async {
     if (!_globalKey.currentState!.validate()) return;
 
     final loginModel = LoginModel(
@@ -33,10 +44,12 @@ class _LoginPageState extends State<LoginPage> {
       password: passwordController.text.trim(),
     );
 
-    // Login details sahi cha ki chaina model bata check garcha.
     final isSuccess = loginModel.authenticate();
 
     if (isSuccess) {
+      _showSuccessSnackBar('Login successful! Redirecting to dashboard...');
+      await Future.delayed(const Duration(milliseconds: 700));
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -44,11 +57,14 @@ class _LoginPageState extends State<LoginPage> {
         ),
       );
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            "Invalid credentials. Password must be 6+ characters.",
+            'Invalid credentials. Password must be 6+ characters.',
           ),
+          backgroundColor: Color(0xFFC62828),
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
@@ -61,192 +77,156 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // App ko logo screen ko bich ma dekhauna yo method banayeko ho.
-  Widget _buildLogo() {
-    return Center(
-      child: Image.asset(
-        'assets/images/logo.png',
-        height: 110,
-        fit: BoxFit.contain,
-      ),
-    );
-  }
-
-  Widget _buildLoginButton() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: SizedBox(
-        width: double.infinity,
-        height: 48,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF2F80ED),
-            foregroundColor: Colors.black,
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-          onPressed: handleLogin,
-          child: const Text(
-            "Login",
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFC4D4F0),
-
-      body: SafeArea(
-        child: Form(
-          key: _globalKey,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 28,
-                  vertical: 24,
-                ),
-
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight - 48,
-                  ),
-
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 12),
-
-                        _buildLogo(),
-
-                        const SizedBox(height: 24),
-
-                        const Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8,
-                          ),
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Welcome back to\nTransit Care",
-                                style: TextStyle(
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFF7D6B6B),
-                                  height: 1.15,
-                                ),
-                              ),
-
-                              SizedBox(height: 6),
-
-                              Text(
-                                "Empowering safer, smarter public journeys.",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF7D6B6B),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(height: 36),
-
-                        MyTextFormFieldWidget(
-                          controller: emailController,
-                          label: "Username or Email",
-                          hintText: "Enter your username or email",
-                          errorText:
-                              "Please enter username or email",
-                          keyboardType:
-                              TextInputType.emailAddress,
-                        ),
-
-                        gap,
-
-                        MyTextFormFieldWidget(
-                          controller: passwordController,
-                          label: "Password",
-                          hintText: "Enter your password",
-                          errorText: "Please enter password",
-                          isObscure: true,
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        GestureDetector(
-                          onTap: () {},
-                          child: const Text(
-                            "Forgot password?",
-                            style: TextStyle(
-                              color: Color(0xFF4A3AFF),
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 28),
-
-                        _buildLoginButton(),
-
-                        const SizedBox(height: 24),
-
-                        Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.center,
-                          children: [
-                            const Text(
-                              "Don't have an account? ",
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Colors.black87,
-                              ),
-                            ),
-
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const SignupPage(),
-                                  ),
-                                );
-                              },
-                              child: const Text(
-                                "Sign Up",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 12),
-                      ],
+      body: _AuthBackground(
+        child: SafeArea(
+          child: Form(
+            key: _globalKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 28,
+                vertical: 24,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 12),
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo.png',
+                      height: 110,
+                      fit: BoxFit.contain,
                     ),
                   ),
-                ),
-              );
-            },
+                  const SizedBox(height: 28),
+                  const Text(
+                    'Welcome back to\nTransit Care',
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                      height: 1.15,
+                      color: Color(0xFF102B50),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Empowering safer, smarter public journeys.',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Color(0xFF526A80),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  MyTextFormFieldWidget(
+                    controller: emailController,
+                    label: 'Username or Email',
+                    hintText: 'Enter your username or email',
+                    errorText: 'Please enter username or email',
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  const SizedBox(height: 16),
+                  MyTextFormFieldWidget(
+                    controller: passwordController,
+                    label: 'Password',
+                    hintText: 'Enter your password',
+                    errorText: 'Please enter password',
+                    isObscure: true,
+                  ),
+                  const SizedBox(height: 26),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: handleLogin,
+                      child: const Text('Login'),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text("Don't have an account? "),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SignupPage(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Sign Up',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _AuthBackground extends StatelessWidget {
+  final Widget child;
+
+  const _AuthBackground({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFFDDF4FF),
+            Color(0xFFEAF4FF),
+            Color(0xFFEAF4FF),
+          ],
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: -65,
+            right: -55,
+            child: _circle(
+              190,
+              const Color(0xFF3981E5).withValues(alpha: 0.09),
+            ),
+          ),
+          Positioned(
+            bottom: 50,
+            left: -80,
+            child: _circle(
+              210,
+              const Color(0xFF19B5A5).withValues(alpha: 0.09),
+            ),
+          ),
+          child,
+        ],
+      ),
+    );
+  }
+
+  Widget _circle(double size, Color color) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
       ),
     );
   }

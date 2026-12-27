@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class DashboardPage extends StatelessWidget {
+class ComplaintstatusPage extends StatelessWidget {
   const new({super.key});
 
   @override
