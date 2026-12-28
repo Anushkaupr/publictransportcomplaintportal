@@ -1,8 +1,5 @@
-
-import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:public_transport_complaint_portal_app/constant/app_colors.dart';
-
+import 'package:flutter/material.dart';
+import '../constant/app_colors.dart';
 
 class OnboardingControlsWidget extends StatelessWidget {
   final int currentIndex;
@@ -19,13 +16,18 @@ class OnboardingControlsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
+        // Page indicators
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             2,
-            (index) => Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
+            (index) => AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              margin: const EdgeInsets.symmetric(
+                horizontal: 4,
+              ),
               width: currentIndex == index ? 24 : 8,
               height: 8,
               decoration: BoxDecoration(
@@ -40,34 +42,18 @@ class OnboardingControlsWidget extends StatelessWidget {
 
         const SizedBox(height: 24),
 
+        // Skip and Next buttons
         Row(
           children: [
             TextButton(
               onPressed: onSkip,
-              child: const Text(
-                'Skip',
-                style: TextStyle(
-                  color: AppColors.bodyText,
-                  fontSize: 16,
-                ),
-              ),
+              child: const Text('Skip'),
             ),
 
             const Spacer(),
 
             ElevatedButton(
               onPressed: onNext,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryBlue,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 32,
-                  vertical: 14,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
               child: const Text('Next'),
             ),
           ],

@@ -1,5 +1,6 @@
 
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 class MyTextFormFieldWidget extends StatefulWidget {
   const MyTextFormFieldWidget({
@@ -28,20 +29,33 @@ class MyTextFormFieldWidget extends StatefulWidget {
 
 class _MyTextFormFieldWidgetState
     extends State<MyTextFormFieldWidget> {
-
   bool isPasswordVisible = false;
+
+  OutlineInputBorder _border(
+    Color color, {
+    double width = 1.2,
+  }) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(
+        color: color,
+        width: width,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           widget.label,
           style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w500,
-            color: Colors.black87,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF102B50),
           ),
         ),
 
@@ -50,83 +64,66 @@ class _MyTextFormFieldWidgetState
         TextFormField(
           controller: widget.controller,
           keyboardType: widget.keyboardType,
-
-          obscureText:
-              widget.isObscure && !isPasswordVisible,
-
+          obscureText: widget.isObscure && !isPasswordVisible,
+          style: const TextStyle(
+            fontSize: 15,
+            color: Color(0xFF102B50),
+          ),
           decoration: InputDecoration(
             hintText: widget.hintText,
-
             hintStyle: const TextStyle(
-              color: Colors.grey,
               fontSize: 14,
+              color: Color(0xFF8A99A8),
             ),
-
             filled: true,
             fillColor: Colors.white,
-
+            isDense: true,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
-              vertical: 12,
+              vertical: 14,
             ),
-
+            errorMaxLines: 2,
+            errorStyle: const TextStyle(
+              fontSize: 12,
+              height: 1.25,
+              color: Color(0xFFD32F2F),
+            ),
+            enabledBorder: _border(
+              const Color(0xFFCBD8E6),
+            ),
+            focusedBorder: _border(
+              const Color(0xFF3981E5),
+              width: 1.8,
+            ),
+            errorBorder: _border(
+              const Color(0xFFD32F2F),
+              width: 1.4,
+            ),
+            focusedErrorBorder: _border(
+              const Color(0xFFD32F2F),
+              width: 1.8,
+            ),
             suffixIcon: widget.isObscure
                 ? IconButton(
                     onPressed: () {
                       setState(() {
-                        isPasswordVisible =
-                            !isPasswordVisible;
+                        isPasswordVisible = !isPasswordVisible;
                       });
                     },
                     icon: Icon(
                       isPasswordVisible
                           ? Icons.visibility
                           : Icons.visibility_off,
-                      color: Colors.grey,
+                      color: const Color(0xFF6B7C8F),
                     ),
                   )
                 : null,
-
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Color(0xFF19959E),
-                width: 1.5,
-              ),
-            ),
-
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Color(0xFFB02727),
-              ),
-            ),
-
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Color(0xFFB02727),
-              ),
-            ),
           ),
-
           validator: widget.validator ??
               (value) {
-                if (value == null ||
-                    value.trim().isEmpty) {
+                if (value == null || value.trim().isEmpty) {
                   return widget.errorText;
                 }
-
                 return null;
               },
         ),
