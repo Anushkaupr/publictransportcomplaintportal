@@ -73,13 +73,16 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
+  fonts:
+  - family: Inter
+    fonts:
+      - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
+
+  - family: Inter Italic
+    fonts:
+      - asset: assets/fonts/Inter-Italic-VariableFont_opsz,wght.ttf
   #         style: italic
-  #   - family: Trajan Pro
+  #   - family: Trajan Pros
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf
   #       - asset: fonts/TrajanPro_Bold.ttf
