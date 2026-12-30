@@ -183,6 +183,10 @@ class OnboardingThirdPage extends StatelessWidget {
                       height: 52,
 
                       child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(255, 88, 120, 200),
+                          foregroundColor: Colors.white,
+                        ),
                         onPressed: () {
                           Navigator.pushReplacement(
                             context,
