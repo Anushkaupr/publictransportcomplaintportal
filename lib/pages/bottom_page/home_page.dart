@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const darkNavy = Color(0xFF102B50);
+    const darkNavy = Color.fromARGB(255, 39, 66, 105);
     const primaryBlue = Color(0xFF3981E5);
     const background = Color(0xFFEAF4FF);
 
